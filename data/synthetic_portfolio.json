@@ -1,0 +1,174 @@
+{
+  "use_cases": [
+    {
+      "use_case_id": "UC-101",
+      "name": "Supplier Order-Confirmation Intake Automation",
+      "department": "Supply Chain",
+      "region": "EMEA",
+      "sponsor": "VP Supply Chain Operations",
+      "stage": "production",
+      "readiness_gates": [
+        { "criterion": "data_security_approved", "mandatory": true, "status": "passed", "owner": "InfoSec Lead", "justification": "Private endpoints verified." },
+        { "criterion": "eval_baseline_defined", "mandatory": true, "status": "passed", "owner": "Applied AI Lead", "justification": "98% accuracy on held-out split." },
+        { "criterion": "sponsor_assigned", "mandatory": true, "status": "passed", "owner": "VP Supply Chain", "justification": "Signed charter." },
+        { "criterion": "human_fallback_defined", "mandatory": true, "status": "passed", "owner": "Ops Manager", "justification": "HITL queue SLA < 4h." },
+        { "criterion": "cost_budget_approved", "mandatory": true, "status": "passed", "owner": "Finance BP", "justification": "Approved run cap." }
+      ],
+      "roi_inputs": {
+        "monthly_transactions": 1800,
+        "baseline_minutes_per_tx": 14.0,
+        "post_ai_minutes_per_tx": 2.5,
+        "fully_loaded_hourly_rate_usd": 52.0,
+        "one_time_build_cost_usd": 65000.0,
+        "monthly_inference_cost_usd": 680.0,
+        "monthly_infra_ops_cost_usd": 920.0
+      },
+      "adoption": {
+        "target_users": 40,
+        "monthly_active_users": 36,
+        "d30_retention_pct": 92.0,
+        "d90_retention_pct": 88.0,
+        "weekly_override_rate_pct": 8.0
+      }
+    },
+    {
+      "use_case_id": "UC-102",
+      "name": "Accounts Payable Invoice Exception Triage",
+      "department": "Finance Ops",
+      "region": "North America",
+      "sponsor": "Director Shared Services",
+      "stage": "production",
+      "readiness_gates": [
+        { "criterion": "data_security_approved", "mandatory": true, "status": "passed", "owner": "InfoSec Lead", "justification": "PII scrubbing active." },
+        { "criterion": "eval_baseline_defined", "mandatory": true, "status": "passed", "owner": "Applied AI Lead", "justification": "Calibrated judge F1 0.94." },
+        { "criterion": "sponsor_assigned", "mandatory": true, "status": "passed", "owner": "Director Shared Services", "justification": "Active steering." },
+        { "criterion": "human_fallback_defined", "mandatory": true, "status": "passed", "owner": "AP Lead", "justification": "Approval workflow in place." },
+        { "criterion": "cost_budget_approved", "mandatory": true, "status": "passed", "owner": "CFO Office", "justification": "Budget locked." }
+      ],
+      "roi_inputs": {
+        "monthly_transactions": 2600,
+        "baseline_minutes_per_tx": 9.0,
+        "post_ai_minutes_per_tx": 2.0,
+        "fully_loaded_hourly_rate_usd": 48.0,
+        "one_time_build_cost_usd": 55000.0,
+        "monthly_inference_cost_usd": 540.0,
+        "monthly_infra_ops_cost_usd": 750.0
+      },
+      "adoption": {
+        "target_users": 55,
+        "monthly_active_users": 21,
+        "d30_retention_pct": 74.0,
+        "d90_retention_pct": 48.0,
+        "weekly_override_rate_pct": 29.0
+      }
+    },
+    {
+      "use_case_id": "UC-103",
+      "name": "Voice Order-Status & Scheduling Concierge",
+      "department": "Customer Operations",
+      "region": "EMEA",
+      "sponsor": "Head of Customer Support",
+      "stage": "pilot",
+      "readiness_gates": [
+        { "criterion": "data_security_approved", "mandatory": true, "status": "passed", "owner": "Security Architect", "justification": "Real-time PII redaction verified." },
+        { "criterion": "eval_baseline_defined", "mandatory": true, "status": "passed", "owner": "Voice AI Lead", "justification": "Call eval suite green." },
+        { "criterion": "sponsor_assigned", "mandatory": true, "status": "passed", "owner": "Head of Support", "justification": "Weekly reviews." },
+        { "criterion": "human_fallback_defined", "mandatory": true, "status": "passed", "owner": "Contact Center Lead", "justification": "Warm SIP transfer live." },
+        { "criterion": "cost_budget_approved", "mandatory": true, "status": "pending", "owner": "Finance BP", "justification": "" }
+      ],
+      "roi_inputs": {
+        "monthly_transactions": 3200,
+        "baseline_minutes_per_tx": 6.5,
+        "post_ai_minutes_per_tx": 1.5,
+        "fully_loaded_hourly_rate_usd": 36.0,
+        "one_time_build_cost_usd": 48000.0,
+        "monthly_inference_cost_usd": 1100.0,
+        "monthly_infra_ops_cost_usd": 650.0
+      },
+      "adoption": {
+        "target_users": 30,
+        "monthly_active_users": 20,
+        "d30_retention_pct": 80.0,
+        "d90_retention_pct": 72.0,
+        "weekly_override_rate_pct": 12.0
+      }
+    },
+    {
+      "use_case_id": "UC-104",
+      "name": "Field Technician Maintenance Knowledge Assistant",
+      "department": "Field Service",
+      "region": "APAC",
+      "sponsor": "VP Field Engineering",
+      "stage": "discovery",
+      "readiness_gates": [
+        { "criterion": "data_security_approved", "mandatory": true, "status": "pending", "owner": "InfoSec Lead", "justification": "" },
+        { "criterion": "eval_baseline_defined", "mandatory": true, "status": "blocked", "owner": "Service Ops", "justification": "Awaiting 150 SME golden Q&A pairs." },
+        { "criterion": "sponsor_assigned", "mandatory": true, "status": "passed", "owner": "VP Field Engineering", "justification": "Confirmed." },
+        { "criterion": "human_fallback_defined", "mandatory": true, "status": "pending", "owner": "Field Desk Lead", "justification": "" },
+        { "criterion": "cost_budget_approved", "mandatory": true, "status": "pending", "owner": "Finance BP", "justification": "" }
+      ],
+      "roi_inputs": {
+        "monthly_transactions": 900,
+        "baseline_minutes_per_tx": 22.0,
+        "post_ai_minutes_per_tx": 6.0,
+        "fully_loaded_hourly_rate_usd": 65.0,
+        "one_time_build_cost_usd": 72000.0,
+        "monthly_inference_cost_usd": 420.0,
+        "monthly_infra_ops_cost_usd": 580.0
+      },
+      "adoption": null
+    }
+  ],
+  "builders": [
+    {
+      "member_id": "EMP-01",
+      "display_name": "Nadia Al-Mansoor",
+      "department": "Supply Chain",
+      "region": "EMEA",
+      "modules_completed": 10,
+      "sandbox_builds_shipped": 4,
+      "production_deployments_owned": 2,
+      "peers_mentored": 5
+    },
+    {
+      "member_id": "EMP-02",
+      "display_name": "David Lindholm",
+      "department": "Finance Ops",
+      "region": "North America",
+      "modules_completed": 6,
+      "sandbox_builds_shipped": 2,
+      "production_deployments_owned": 0,
+      "peers_mentored": 1
+    },
+    {
+      "member_id": "EMP-03",
+      "display_name": "Priya Nair",
+      "department": "Customer Operations",
+      "region": "EMEA",
+      "modules_completed": 9,
+      "sandbox_builds_shipped": 3,
+      "production_deployments_owned": 1,
+      "peers_mentored": 4
+    },
+    {
+      "member_id": "EMP-04",
+      "display_name": "Lucas Moreau",
+      "department": "Field Service",
+      "region": "APAC",
+      "modules_completed": 3,
+      "sandbox_builds_shipped": 1,
+      "production_deployments_owned": 0,
+      "peers_mentored": 0
+    },
+    {
+      "member_id": "EMP-05",
+      "display_name": "Hannah Brooks",
+      "department": "Supply Chain",
+      "region": "EMEA",
+      "modules_completed": 1,
+      "sandbox_builds_shipped": 0,
+      "production_deployments_owned": 0,
+      "peers_mentored": 0
+    }
+  ]
+}

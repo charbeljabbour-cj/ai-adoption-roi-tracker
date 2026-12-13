@@ -1,0 +1,54 @@
+name: CI (Governance, ROI & Executive Report Export)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Tests & Executive Export Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Lint (ruff check)
+        run: uv run ruff check src tests
+
+      - name: Format check (ruff format)
+        run: uv run ruff format --check src tests
+
+      - name: Type check (mypy strict)
+        run: uv run mypy src
+
+      - name: Unit & API integration tests (pytest)
+        run: uv run pytest -v
+
+      - name: Generate executive Markdown and HTML reports from synthetic portfolio
+        run: |
+          uv run roi-tracker export-report \
+            --portfolio data/synthetic_portfolio.json \
+            --out-dir reports
+
+      - name: Upload executive report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: executive-roi-reports
+          path: reports/
